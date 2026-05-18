@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Anshu Priya - Management, Finance & HR Professional">
+    <title>Anshu Priya | Management & Finance Professional</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Light Lavender Theme Variables */
+            --bg-color: #f8f6fc;
+            --surface-color: rgba(255, 255, 255, 0.7);
+            --surface-hover: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(162, 155, 254, 0.3);
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+            --accent-gradient: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            --accent-gradient-hover: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            --accent-color: #6c5ce7;
+            --glass-blur: blur(12px);
+            --shadow-color: rgba(108, 92, 231, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dynamic Background Orbs */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(162, 155, 254, 0.3);
+            top: -100px;
+            left: -100px;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(108, 92, 231, 0.2);
+            bottom: -200px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-30px, 80px) scale(0.9);
+            }
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Layout & Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .glass-panel {
+            background: var(--surface-color);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px var(--shadow-color);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s, box-shadow 0.3s;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.15);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(162, 155, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 15px 25px rgba(162, 155, 254, 0.5);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            backdrop-filter: blur(5px);
+            padding: calc(1rem - 2px) calc(2.5rem - 2px);
+            /* adjust for border */
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 1.5rem 0;
+        }
+
+        header.scrolled {
+            background: rgba(248, 246, 252, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            color: var(--accent-color);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            height: 100%;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        .skill-category h3 i {
+            color: var(--accent-color);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-gradient);
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(162, 155, 254, 0.3);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: #e6e4f4;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 60px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            left: 13px;
+            top: 5px;
+            box-shadow: 0 0 10px rgba(162, 155, 254, 0.6);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.08);
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .timeline-content ul li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-content ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Grid Layouts for Ed & Certs */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .ed-card h3,
+        .cert-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ed-card p,
+        .cert-card p {
+            color: var(--text-secondary);
+        }
+
+        .cert-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cert-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            background: rgba(108, 92, 231, 0.08);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        /* Projects Section */
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .project-card .date {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(108, 92, 231, 0.08);
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gradient);
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(162, 155, 254, 0.4);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+
+            .timeline-item {
+                padding-left: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <!-- Navigation -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <nav>
+                <div class="logo">Anshu<span>Priya</span></div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="hero-subtitle">Elevating Organizations</span>
+                <h1>Management, Finance & <br>HR Professional</h1>
+                <p>Strategic thinker and proactive coordinator with a foundation in International Finance. Passionate
+                    about driving organizational efficiency, financial accuracy, and building strong team dynamics.</p>
+                <div class="hero-cta">
+                    <a href="#experience" class="btn btn-primary">View Experience</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+        <h2 class="reveal">Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="glass-panel skill-category reveal">
+                <h3><i class="fa-solid fa-chart-line"></i> Management & HR</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Leadership Management</span>
+                    <span class="skill-tag">Team Coordination</span>
+                    <span class="skill-tag">Stakeholder Communication</span>
+                    <span class="skill-tag">Time Management</span>
+                    <span class="skill-tag">Client Relationship</span>
+                    <span class="skill-tag">Adaptability</span>
+                </div>
+            </div>
+            <div class="glass-panel skill-category reveal" style="transition-delay: 0.2s">
+                <h3><i class="fa-solid fa-wallet"></i> Finance & Operations</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Financial Analysis</span>
+                    <span class="skill-tag">Bookkeeping & Ledgers</span>
+                    <span class="skill-tag">GST & Income Tax</span>
+                    <span class="skill-tag">Bank Reconciliation</span>
+                    <span class="skill-tag">Workflow Automation</span>
+                </div>
+            </div>
+            <div class="glass-panel skill-category reveal" style="transition-delay: 0.4s">
+                <h3><i class="fa-solid fa-laptop-code"></i> Tools & Tech</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Microsoft Office</span>
+                    <span class="skill-tag">MS Excel (Advanced)</span>
+                    <span class="skill-tag">Tally Prime</span>
+                    <span class="skill-tag">Pabbly Automation</span>
+                    <span class="skill-tag">Google Workspace</span>
+                    <span class="skill-tag">Classplus</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="container">
+        <h2 class="reveal">Professional Journey</h2>
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="glass-panel timeline-content">
+                    <span class="timeline-date">Mar 2026 - May 2026</span>
+                    <h3>Training Coordinator Intern</h3>
+                    <h4>OmSpace Rocket and Exploration | Ahmedabad</h4>
+                    <ul>
+                        <li>Coordinated with trainers, scientists, and collaborators to ensure smooth communication and
+                            engagement.</li>
+                        <li>Scheduled and managed stakeholder meetings, preparing comprehensive Minutes of Meeting
+                            (MOM).</li>
+                        <li>Utilized automation tools (Classplus, Pabbly) for workflow automation, email sequences, and
+                            certification.</li>
+                        <li>Assisted in planning and executing webinars, strengthening operational coordination and
+                            cross-functional teamwork.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="glass-panel timeline-content">
+                    <span class="timeline-date">Jun 2025 - Jul 2025</span>
+                    <h3>Finance Intern</h3>
+                    <h4>Patrons Strategic | Gurgaon</h4>
+                    <ul>
+                        <li>Prepared and reviewed financial statements and maintained ledgers using accounting software.
+                        </li>
+                        <li>Conducted bank reconciliation and verified transaction documentation.</li>
+                        <li>Supported GST and Income Tax compliance, including data compilation and filing assistance.
+                        </li>
+                        <li>Performed basic financial analysis for management decision-making, ensuring proper statutory
+                            documentation.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="glass-panel timeline-content">
+                    <span class="timeline-date">Sep 2024 - Jan 2025</span>
+                    <h3>Training Consultant Intern</h3>
+                    <h4>STEPS Training Academy | Uttarakhand</h4>
+                    <ul>
+                        <li>Led a team, supervising workflows and preparing detailed reports on team performance.</li>
+                        <li>Built strong connections with HR professionals and nurtured positive client relationships.
+                        </li>
+                        <li>Conducted lead generation and client outreach to identify high-potential candidates for
+                            training programs.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="container">
+        <h2 class="reveal">Education & Certifications</h2>
+
+        <div class="grid-2" style="margin-bottom: 3rem;">
+            <div class="glass-panel ed-card reveal">
+                <h3>Bachelor of Business Administration</h3>
+                <p><strong>International Finance</strong></p>
+                <p>Lovely Professional University, Punjab</p>
+                <p style="margin-top: 1rem; color: var(--accent-color); font-weight: 600;">CGPA: 8.16 | Aug 2023 -
+                    Present</p>
+            </div>
+            <div class="glass-panel ed-card reveal" style="transition-delay: 0.2s">
+                <h3>Intermediate & Matriculation</h3>
+                <p>Vidya Niketan High School, Patna</p>
+                <p style="margin-top: 1rem;">Intermediate (2023): <strong>87.4%</strong></p>
+                <p>Matriculation (2021): <strong>74.0%</strong></p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="glass-panel cert-card reveal">
+                <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+                <div>
+                    <h3>SEBI Investor Awareness</h3>
+                    <p>NISM | Sep 2025</p>
+                </div>
+            </div>
+            <div class="glass-panel cert-card reveal" style="transition-delay: 0.1s">
+                <div class="cert-icon"><i class="fa-solid fa-building-columns"></i></div>
+                <div>
+                    <h3>Settlements in Financial Sector</h3>
+                    <p>TCS ION | Jun 2025</p>
+                </div>
+            </div>
+            <div class="glass-panel cert-card reveal" style="transition-delay: 0.2s">
+                <div class="cert-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                <div>
+                    <h3>Mutual Funds & Transfer Agency</h3>
+                    <p>TCS ION | Jun 2025</p>
+                </div>
+            </div>
+            <div class="glass-panel cert-card reveal" style="transition-delay: 0.3s">
+                <div class="cert-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div>
+                    <h3>Business & Marketing Basics</h3>
+                    <p>Great Learning (Market Research, Sales, Digital Marketing)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container">
+        <h2 class="reveal">Social Impact Project</h2>
+        <div class="glass-panel project-card reveal">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3>Community Development Project</h3>
+                    <p>Helping Hands Friends Charitable (HHFC) Trust</p>
+                </div>
+                <span class="date">Jun 2024</span>
+            </div>
+            <ul
+                style="list-style-position: inside; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.8rem;">
+                <li><strong>Educational Workshops:</strong> Delivered informative sessions to students about menstrual
+                    hygiene to reduce taboos and promote healthy practices.</li>
+                <li><strong>Activity Coordination:</strong> Organized and supervised essay-writing activities,
+                    encouraging students to express thoughts on relevant social topics.</li>
+                <li><strong>Mentorship:</strong> Reviewed and provided constructive feedback on student submissions to
+                    improve writing and critical thinking skills.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact">
+        <footer class="container reveal">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's Connect</h2>
+            <p
+                style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+                Open to new opportunities in Management, Finance, and HR operations. Feel free to reach out for
+                collaborations or inquiries.
+            </p>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/anshu-priya2" target="_blank" title="LinkedIn"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:anshupriya2410@gmail.com" title="Email"><i class="fa-regular fa-envelope"></i></a>
+                <a href="tel:+916204315164" title="Call"><i class="fa-solid fa-phone"></i></a>
+            </div>
+
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                anshupriya2410@gmail.com | +91-6204315164 <br><br>
+                &copy;
+                <script>document.write(new Date().getFullYear())</script> Anshu Priya. Designed for excellence.
+            </p>
+        </footer>
+    </section>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Navbar Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+
+</html>
