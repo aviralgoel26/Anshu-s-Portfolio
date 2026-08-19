@@ -1,819 +1,500 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3J98EV03D"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C3J98EV03D');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Anshu Priya - Operations Professional">
-    <title>Anshu Priya | Operations Professional</title>
+    <title>Anshu Priya | Operations & Workflow Automation Specialist</title>
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Anshu Priya | Operations & Workflow Automation Specialist">
+    <meta name="description" content="Portfolio of Anshu Priya - Operations Professional specializing in workflow automation (Pabbly, Classplus), event logistics, and financial compliance.">
+    <meta name="keywords" content="Anshu Priya, Operations Manager, Workflow Automation, Pabbly Connect, Classplus, Program Coordination, BBA Finance">
+    <meta name="author" content="Anshu Priya">
 
-    <!-- Google Fonts -->
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Anshu Priya | Operations & Workflow Automation Portfolio">
+    <meta property="og:description" content="Process-driven Operations Professional with a proven track record of managing 200+ experts and building automated workflows.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        :root {
-            /* Light Lavender Theme Variables */
-            --bg-color: #f8f6fc;
-            --surface-color: rgba(255, 255, 255, 0.7);
-            --surface-hover: rgba(255, 255, 255, 0.95);
-            --border-color: rgba(162, 155, 254, 0.3);
-            --text-primary: #2d3436;
-            --text-secondary: #636e72;
-            --accent-gradient: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
-            --accent-gradient-hover: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
-            --accent-color: #6c5ce7;
-            --glass-blur: blur(12px);
-            --shadow-color: rgba(108, 92, 231, 0.08);
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Dynamic Background Orbs */
-        .bg-shape {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            animation: float 20s infinite ease-in-out alternate;
-        }
-
-        .shape-1 {
-            width: 400px;
-            height: 400px;
-            background: rgba(162, 155, 254, 0.3);
-            top: -100px;
-            left: -100px;
-        }
-
-        .shape-2 {
-            width: 500px;
-            height: 500px;
-            background: rgba(108, 92, 231, 0.2);
-            bottom: -200px;
-            right: -100px;
-            animation-delay: -5s;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            50% {
-                transform: translate(50px, 50px) scale(1.1);
-            }
-
-            100% {
-                transform: translate(-30px, 80px) scale(0.9);
-            }
-        }
-
-        /* Typography */
-        h1,
-        h2,
-        h3,
-        h4 {
-            font-family: 'Outfit', sans-serif;
-            color: var(--text-primary);
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            background: var(--accent-gradient);
+        .gradient-text {
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #06b6d4 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        a:hover {
-            color: var(--accent-color);
-        }
-
-        /* Layout & Utilities */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section {
-            padding: 6rem 0;
-            position: relative;
-        }
-
-        .glass-panel {
-            background: var(--surface-color);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 8px 32px var(--shadow-color);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s, box-shadow 0.3s;
-        }
-
-        .glass-panel:hover {
-            transform: translateY(-5px);
-            background: var(--surface-hover);
-            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.15);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            border-radius: 30px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .btn-primary {
-            background: var(--accent-gradient);
-            color: #fff;
-            box-shadow: 0 10px 20px rgba(162, 155, 254, 0.3);
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 15px 25px rgba(162, 155, 254, 0.5);
-            transform: translateY(-2px);
-            color: #fff;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--accent-color);
-            border: 2px solid var(--accent-color);
-            backdrop-filter: blur(5px);
-            padding: calc(1rem - 2px) calc(2.5rem - 2px);
-            /* adjust for border */
-        }
-
-        .btn-secondary:hover {
-            background: var(--accent-color);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
-        }
-
-        /* Navbar */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            padding: 1.5rem 0;
-        }
-
-        header.scrolled {
-            background: rgba(248, 246, 252, 0.9);
-            backdrop-filter: blur(15px);
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: var(--text-primary);
-        }
-
-        .logo span {
-            color: var(--accent-color);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 0.95rem;
-            font-weight: 600;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background: var(--accent-gradient);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 80px;
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .hero-subtitle {
-            color: var(--accent-color);
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .hero h1 {
-            font-size: 5rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            letter-spacing: -1px;
-            color: var(--text-primary);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            height: 100%;
-        }
-
-        .skill-category h3 {
-            margin-bottom: 1.5rem;
-            font-size: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text-primary);
-        }
-
-        .skill-category h3 i {
-            color: var(--accent-color);
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-tag {
-            background: #fff;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 0.6rem 1.2rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
-        }
-
-        .skill-tag:hover {
-            background: var(--accent-gradient);
-            color: #fff;
-            border-color: transparent;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(162, 155, 254, 0.3);
-        }
-
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            width: 2px;
-            background: #e6e4f4;
-            top: 0;
-            bottom: 0;
-            left: 20px;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 3rem;
-            padding-left: 60px;
-        }
-
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            background: var(--accent-gradient);
-            border-radius: 50%;
-            left: 13px;
-            top: 5px;
-            box-shadow: 0 0 10px rgba(162, 155, 254, 0.6);
-        }
-
-        .timeline-date {
-            font-size: 0.9rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            display: inline-block;
-            background: rgba(108, 92, 231, 0.08);
-            padding: 0.3rem 1rem;
-            border-radius: 15px;
-        }
-
-        .timeline-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.2rem;
-            color: var(--text-primary);
-        }
-
-        .timeline-content h4 {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-
-        .timeline-content ul {
-            list-style: none;
-            color: var(--text-secondary);
-        }
-
-        .timeline-content ul li {
-            margin-bottom: 0.8rem;
-            position: relative;
-            padding-left: 20px;
-        }
-
-        .timeline-content ul li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-
-        /* Grid Layouts for Ed & Certs */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .ed-card h3,
-        .cert-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .ed-card p,
-        .cert-card p {
-            color: var(--text-secondary);
-        }
-
-        .cert-card {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .cert-icon {
-            font-size: 2.5rem;
-            color: var(--accent-color);
-            background: rgba(108, 92, 231, 0.08);
-            width: 70px;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 15px;
-        }
-
-        /* Projects Section */
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .project-card .date {
-            color: var(--accent-color);
-            font-size: 0.9rem;
-            font-weight: 600;
-            background: rgba(108, 92, 231, 0.08);
-            padding: 0.3rem 1rem;
-            border-radius: 15px;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding: 4rem 0 2rem;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #fff;
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
-        }
-
-        .social-links a:hover {
-            background: var(--accent-gradient);
-            color: #fff;
-            border-color: transparent;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(162, 155, 254, 0.4);
-        }
-
-        /* Scroll Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 3.5rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero-cta {
-                flex-direction: column;
-            }
-
-            .timeline::before {
-                left: 10px;
-            }
-
-            .timeline-dot {
-                left: 3px;
-            }
-
-            .timeline-item {
-                padding-left: 40px;
-            }
-        }
     </style>
 </head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
 
-<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
 
-    <!-- Background Elements -->
-    <div class="bg-shape shape-1"></div>
-    <div class="bg-shape shape-2"></div>
-
-    <!-- Navigation -->
-    <header id="header">
-        <div class="container nav-wrapper">
-            <nav>
-                <div class="logo">Anshu<span>Priya</span></div>
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 w-full glass-card border-b border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-extrabold tracking-tight text-slate-900">
+                Anshu<span class="text-brand-500">.Priya</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-brand-600 transition-colors">About</a>
+                <a href="#experience" class="hover:text-brand-600 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-brand-600 transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-brand-600 transition-colors">Skills & Certs</a>
+                <a href="#education" class="hover:text-brand-600 transition-colors">Education</a>
             </nav>
+
+            <a href="mailto:anshupriya2410@gmail.com" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-xl transition-all shadow-md hover:shadow-brand-500/20">
+                Hire Me
+            </a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="about">
-        <div class="container">
-            <div class="hero-content reveal">
-                <span class="hero-subtitle">Elevating Organizations</span>
-                <h1>Operations Professional</h1>
-                <p>Detail-oriented and process-driven Operations Professional with hands-on experience in workflow automation,
-                    stakeholder management, program logistics, and cross-functional team coordination. Recognized with the Synergy Award for exceptional operational coordination.</p>
-                <div class="hero-cta">
-                    <a href="#experience" class="btn btn-primary">View Experience</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-20">
+
+        <!-- HERO SECTION -->
+        <section id="about" class="pt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Text Intro -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-xs font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Open to Opportunities</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-none">
+                        Process-Driven <br>
+                        <span class="gradient-text">Operations Professional</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Specializing in workflow automation, program logistics, and stakeholder management[cite: 1]. Experienced in leveraging tools like <strong>Pabbly Connect</strong> and <strong>Classplus</strong> to optimize communication pipelines, scale events, and streamline enterprise operations[cite: 1].
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="mailto:anshupriya2410@gmail.com" class="px-6 py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition-all shadow-lg flex items-center space-x-2">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>Contact Anshu</span>
+                        </a>
+                        <button onclick="copyToClipboard('anshupriya2410@gmail.com', 'Email copied!')" class="px-6 py-3 glass-card text-slate-700 font-semibold rounded-xl hover:bg-slate-100 transition-all flex items-center space-x-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Email</span>
+                        </button>
+                        <a href="https://www.linkedin.com/in/anshu-priya2" target="_blank" rel="noopener" class="p-3 glass-card text-slate-700 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-all">
+                            <i class="fa-brands fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bento Box Highlights -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="glass-card p-6 rounded-2xl space-y-2 border-l-4 border-l-brand-500 shadow-sm">
+                        <div class="text-3xl font-extrabold text-slate-900"><span class="counter" data-target="200">0</span>+</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Speakers & Scientists Managed</div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl space-y-2 border-l-4 border-l-emerald-500 shadow-sm">
+                        <div class="text-3xl font-extrabold text-slate-900"><span class="counter" data-target="250">0</span>+</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Organic Registrations</div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl space-y-2 border-l-4 border-l-purple-500 shadow-sm col-span-2">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-trophy text-amber-500 text-2xl"></i>
+                            <div>
+                                <div class="text-base font-bold text-slate-900">Synergy Award Winner</div>
+                                <div class="text-xs text-slate-500">Recognized for outstanding cross-functional coordination[cite: 1]</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="container">
-        <h2 class="reveal">Core Competencies</h2>
-        <div class="skills-grid">
-            <div class="glass-panel skill-category reveal">
-                <h3><i class="fa-solid fa-users"></i> Soft Skills</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Operations Management</span>
-                    <span class="skill-tag">Program Coordination</span>
-                    <span class="skill-tag">Performance Reporting</span>
-                    <span class="skill-tag">Communication</span>
-                    <span class="skill-tag">Adaptability and resilience</span>
-                    <span class="skill-tag">Coordination & Collaboration</span>
-                    <span class="skill-tag">Team Supervision</span>
+        <!-- WORK EXPERIENCE SECTION -->
+        <section id="experience" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-4">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">Career Journey</h2>
+                    <p class="text-2xl font-bold text-slate-900">Professional Work Experience</p>
                 </div>
+                <p class="text-sm text-slate-500 mt-2 md:mt-0">Track record in Space Tech, Finance & EdTech Operations</p>
             </div>
-            <div class="glass-panel skill-category reveal" style="transition-delay: 0.2s">
-                <h3><i class="fa-solid fa-laptop-code"></i> Technical Skills</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Microsoft office</span>
-                    <span class="skill-tag">Pabbly Automation</span>
-                    <span class="skill-tag">Google Workspace</span>
-                    <span class="skill-tag">Tally Prime</span>
-                    <span class="skill-tag">Classplus</span>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="container">
-        <h2 class="reveal">Professional Journey</h2>
-        <div class="timeline">
+            <div class="space-y-6">
 
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="glass-panel timeline-content">
-                    <span class="timeline-date">Mar 2026 - July 2026</span>
-                    <h3>Training Operations Intern</h3>
-                    <h4>OmSpace Rocket and Exploration | Ahmedabad</h4>
-                    <ul>
-                        <li>Coordinated with 200+ speakers, scientists, and industry experts across training programs, ensuring seamless communication and engagement throughout the event lifecycle.</li>
-                        <li>Managed institutional agreement execution and operational partner onboarding by coordinating with academic and industry partners, supporting program expansion and partnership operations.</li>
-                        <li>Utilized automation tools (Classplus, Pabbly) to streamline workflow automation, test uploads, email sequences, and certificate generation, improving operational efficiency.</li>
-                        <li>Planned and executed 6–8 webinars per month, managing end-to-end logistics including scheduling, trainer coordination, participant communication, and event management.</li>
-                        <li>Single-handedly managed end-to-end recruitment for the department, including sourcing and recruiting high-profile ISRO scientist. Tracked recruitment metrics to improve speaker onboarding turnaround.</li>
-                        <li>Independently coordinated the organization's entire training activity pipeline, managing speaker recruitment, scheduling, event logistics, and participant communication with no supervision.</li>
-                        <li>Awarded the Synergy Award for outstanding cross-functional coordination and contributions to the department's training operations.</li>
+                <!-- Role 1: OmSpace -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Training Operations Specialist</h3>
+                            <p class="text-sm font-semibold text-brand-600">OmSpace Rocket and Exploration • Ahmedabad[cite: 1]</p>
+                        </div>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full w-max">Mar 2026 – Jul 2026[cite: 1]</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Coordinated with <strong>200+ scientists, industry experts, and speakers</strong> across high-impact training programs, managing end-to-end event lifecycles[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Streamlined workflows using <strong>Classplus and Pabbly Automation</strong> for email sequences, test uploads, and bulk certificate dispatch[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Headed end-to-end recruitment for the training division, sourcing high-profile <strong>ISRO scientists</strong> and optimizing onboarding turnaround[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Awarded the <strong>Synergy Award</strong> for exceptional cross-functional team coordination and departmental operations[cite: 1].</span>
+                        </li>
                     </ul>
                 </div>
-            </div>
 
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="glass-panel timeline-content">
-                    <span class="timeline-date">Jun 2025 - Jul 2025</span>
-                    <h3>Intern</h3>
-                    <h4>Patrons Strategic | Gurgaon</h4>
-                    <ul>
-                        <li>Preparation and review of financial statements and accounting records.</li>
-                        <li>Bookkeeping and maintenance of ledgers using accounting software.</li>
-                        <li>Bank reconciliation and verification of transaction documentation.</li>
-                        <li>Supporting GST and Income Tax compliance, including data compilation and filing assistance.</li>
-                        <li>Conducted basic financial analysis for management decision-making.</li>
-                        <li>Ensured proper documentation for audit and statutory requirements.</li>
+                <!-- Role 2: Patrons Strategic -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Finance & Accounting Associate</h3>
+                            <p class="text-sm font-semibold text-brand-600">Patrons Strategic • Gurgaon[cite: 1]</p>
+                        </div>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full w-max">Jun 2025 – Jul 2025[cite: 1]</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Prepared and reviewed financial statements, maintaining precise accounting ledgers and bank reconciliations[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Supported <strong>GST and Income Tax compliance</strong>, handling data compilation and audit documentation for statutory requirements[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Conducted financial analysis to support executive leadership decision-making[cite: 1].</span>
+                        </li>
                     </ul>
                 </div>
-            </div>
 
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="glass-panel timeline-content">
-                    <span class="timeline-date">Sep 2024 - Jan 2025</span>
-                    <h3>Training Consultant Intern</h3>
-                    <h4>STEPS Training Academy | Uttarakhand</h4>
-                    <ul>
-                        <li>Managed client data classification and maintained participant lifecycle databases and automated operational tracking systems.</li>
-                        <li>Maintained structured follow-up systems to support enrolment coordination and reporting.</li>
-                        <li>Coordinated cross-functionally with external HR stakeholders to execute corporate training schedules.</li>
-                        <li>Led a team, supervising their work, and preparing detailed reports on team performance.</li>
+                <!-- Role 3: STEPS Training Academy -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Training Operations Consultant</h3>
+                            <p class="text-sm font-semibold text-brand-600">STEPS Training Academy • Uttarakhand[cite: 1]</p>
+                        </div>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full w-max">Sep 2024 – Jan 2025[cite: 1]</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Structured client data classification systems and automated participant lifecycle tracking databases[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Coordinated cross-functionally with external HR stakeholders to execute corporate training schedules[cite: 1].</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs"></i>
+                            <span>Led a team, supervising daily deliverables and presenting performance evaluation reports to executive management[cite: 1].</span>
+                        </li>
                     </ul>
                 </div>
+
             </div>
+        </section>
 
-        </div>
-    </section>
-
-    <!-- Education & Certifications -->
-    <section id="education" class="container">
-        <h2 class="reveal">Education & Certifications</h2>
-
-        <div class="grid-2" style="margin-bottom: 3rem;">
-            <div class="glass-panel ed-card reveal">
-                <h3>Bachelor of Business Administration</h3>
-                <p><strong>International Finance</strong></p>
-                <p>Lovely Professional University, Punjab</p>
-                <p style="margin-top: 1rem; color: var(--accent-color); font-weight: 600;">CGPA: 8.10 | August 2023 - July 2026</p>
-            </div>
-            <div class="glass-panel ed-card reveal" style="transition-delay: 0.2s">
-                <h3>Intermediate & Matriculation</h3>
-                <p>Vidya Niketan High School, Patna</p>
-                <p style="margin-top: 1rem;">Intermediate (April 2021 - March 2023): <strong>87.4%</strong></p>
-                <p>Matriculation (April 2020 - March 2021): <strong>74%</strong></p>
-            </div>
-        </div>
-
-        <div class="grid-2">
-            <div class="glass-panel cert-card reveal">
-                <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+        <!-- FEATURED PROJECTS -->
+        <section id="projects" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-4">
                 <div>
-                    <h3>Understanding Settlements in Financial Sector</h3>
-                    <p>TCS ION | Jun 2025</p>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">Impact & Delivery</h2>
+                    <p class="text-2xl font-bold text-slate-900">Featured Operational Projects</p>
                 </div>
             </div>
-            <div class="glass-panel cert-card reveal" style="transition-delay: 0.1s">
-                <div class="cert-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-                <div>
-                    <h3>Understanding Mutual Funds and Role of a Transfer Agency</h3>
-                    <p>TCS ION | Jun 2025</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-all">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600" alt="Automation Project" class="h-44 w-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Workflow Automation</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Certificate Distribution Automation</h3>
+                            <p class="text-xs text-slate-500 mb-3">Pabbly Connect • OmSpace[cite: 1]</p>
+                            <p class="text-sm text-slate-600">Architected an automated bulk certificate distribution system, eliminating manual processing and accelerating dispatch turnaround[cite: 1].</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span>100% Automated</span>
+                            <span class="text-emerald-600"><i class="fa-solid fa-bolt mr-1"></i>0 Errors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-all">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600" alt="Space Webinar" class="h-44 w-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Monetized Campaign</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">₹99 Space Webinar Series</h3>
+                            <p class="text-xs text-slate-500 mb-3">Explore YourSpace Academy[cite: 1]</p>
+                            <p class="text-sm text-slate-600">Initiated and managed a 4-part webinar series. Generated 100+ organic registrations with ₹0 paid advertising spend[cite: 1].</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span>100+ Leads</span>
+                            <span class="text-emerald-600"><i class="fa-solid fa-chart-line mr-1"></i>₹0 Ad Spend</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-all">
+                    <img src="https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?q=80&w=600" alt="ISRO Keynote" class="h-44 w-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">VIP Stakeholder Event</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Live Keynote with ISRO Scientist</h3>
+                            <p class="text-xs text-slate-500 mb-3">Explore YourSpace Academy[cite: 1]</p>
+                            <p class="text-sm text-slate-600">Planned and executed a live interaction with an ISRO scientist. Secured 150+ organic registrations via organic channels[cite: 1].</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span>150+ Attendees</span>
+                            <span class="text-purple-600"><i class="fa-solid fa-star mr-1"></i>VIP Onboarding</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS & CERTIFICATIONS -->
+        <section id="skills" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Skills Taxonomy -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="border-b border-slate-200 pb-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">Competencies</h2>
+                    <p class="text-xl font-bold text-slate-900">Technical & Operational Toolkit</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Technical & Automation Tools</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 shadow-sm">Pabbly Automation[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 shadow-sm">Classplus LMS[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 shadow-sm">Tally Prime[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 shadow-sm">Microsoft Office Suite[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 shadow-sm">Google Workspace[cite: 1]</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Core Operations & Strategy</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-lg text-xs font-semibold text-brand-700">Operations Management[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-lg text-xs font-semibold text-brand-700">Workflow Optimization</span>
+                            <span class="px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-lg text-xs font-semibold text-brand-700">Program Coordination[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-lg text-xs font-semibold text-brand-700">Financial Compliance & Reporting[cite: 1]</span>
+                            <span class="px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-lg text-xs font-semibold text-brand-700">Team Leadership[cite: 1]</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="glass-panel cert-card reveal" style="transition-delay: 0.2s">
-                <div class="cert-icon"><i class="fa-solid fa-bullseye"></i></div>
-                <div>
-                    <h3>Market Research</h3>
-                    <p>Great Learning | Jun 2024</p>
+
+            <!-- Certifications -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="border-b border-slate-200 pb-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">Continuous Learning</h2>
+                    <p class="text-xl font-bold text-slate-900">Professional Certifications</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="glass-card p-4 rounded-xl space-y-1">
+                        <i class="fa-solid fa-certificate text-brand-500 mb-1"></i>
+                        <h4 class="text-sm font-bold text-slate-900">Generative AI Mastermind</h4>
+                        <p class="text-xs text-slate-500">Outskill • Jul 2026[cite: 1]</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl space-y-1">
+                        <i class="fa-solid fa-certificate text-brand-500 mb-1"></i>
+                        <h4 class="text-sm font-bold text-slate-900">Google Data Analytics</h4>
+                        <p class="text-xs text-slate-500">Coursera • Jul 2026[cite: 1]</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl space-y-1">
+                        <i class="fa-solid fa-certificate text-brand-500 mb-1"></i>
+                        <h4 class="text-sm font-bold text-slate-900">Balanced Scorecard & KPIs</h4>
+                        <p class="text-xs text-slate-500">LinkedIn Learning • Jul 2026[cite: 1]</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl space-y-1">
+                        <i class="fa-solid fa-certificate text-brand-500 mb-1"></i>
+                        <h4 class="text-sm font-bold text-slate-900">Market Research</h4>
+                        <p class="text-xs text-slate-500">Great Learning • Jun 2024[cite: 1]</p>
+                    </div>
                 </div>
             </div>
-            <div class="glass-panel cert-card reveal" style="transition-delay: 0.3s">
-                <div class="cert-icon"><i class="fa-solid fa-file-excel"></i></div>
-                <div>
-                    <h3>Introduction to MS Excel</h3>
-                    <p>Coursera | Mar 2024</p>
+
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section id="education" class="space-y-6">
+            <div class="border-b border-slate-200 pb-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">Academic Background</h2>
+                <p class="text-xl font-bold text-slate-900">Education & Credentials</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="glass-card p-6 rounded-2xl border-t-4 border-t-brand-500 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Bachelor's Degree</span>
+                    <h3 class="text-lg font-bold text-slate-900">BBA: International Finance</h3>
+                    <p class="text-xs font-semibold text-slate-600">Lovely Professional University • Punjab[cite: 1]</p>
+                    <div class="pt-2 flex justify-between items-center text-xs text-slate-500 border-t border-slate-100">
+                        <span>CGPA: <strong>8.16</strong>[cite: 1]</span>
+                        <span>2023 – 2026[cite: 1]</span>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="container">
-        <h2 class="reveal">Social Impact Project</h2>
-        <div class="glass-panel project-card reveal">
-            <div
-                style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
-                <div>
-                    <h3>Community Development Project</h3>
-                    <p>Helping Hands Friends Charitable (HHFC) Trust</p>
+                <div class="glass-card p-6 rounded-2xl border-t-4 border-t-slate-400 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Intermediate</span>
+                    <h3 class="text-lg font-bold text-slate-900">Senior Secondary Education</h3>
+                    <p class="text-xs font-semibold text-slate-600">Vidya Niketan High School • Patna[cite: 1]</p>
+                    <div class="pt-2 flex justify-between items-center text-xs text-slate-500 border-t border-slate-100">
+                        <span>Percentage: <strong>87.4%</strong>[cite: 1]</span>
+                        <span>2021 – 2023[cite: 1]</span>
+                    </div>
                 </div>
-                <span class="date">Jun 2024</span>
+
+                <div class="glass-card p-6 rounded-2xl border-t-4 border-t-slate-400 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Matriculation</span>
+                    <h3 class="text-lg font-bold text-slate-900">Secondary Education</h3>
+                    <p class="text-xs font-semibold text-slate-600">Vidya Niketan High School • Patna[cite: 1]</p>
+                    <div class="pt-2 flex justify-between items-center text-xs text-slate-500 border-t border-slate-100">
+                        <span>Percentage: <strong>74.0%</strong>[cite: 1]</span>
+                        <span>2020 – 2021[cite: 1]</span>
+                    </div>
+                </div>
+
             </div>
-            <ul
-                style="list-style-position: inside; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.8rem;">
-                <li><strong>Educational Workshops:</strong> Delivered informative sessions to students about the menstrual cycle.</li>
-                <li><strong>Educational Activities:</strong> Organized and supervised essay-writing activities, where students were encouraged to express their thoughts on relevant topics.</li>
-                <li><strong>Mentorship:</strong> Reviewed and provided constructive feedback on their submissions to improve their writing and critical thinking skills.</li>
-                <li><strong>Community Engagement:</strong> Engaged with local community members to raise awareness about menstrual hygiene. Led interactive discussions and distributed educational materials to promote healthy practices and reduce taboos surrounding menstruation.</li>
-            </ul>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact & Footer -->
-    <section id="contact">
-        <footer class="container reveal">
-            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's Connect</h2>
-            <p
-                style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
-                Open to new opportunities in Management, Finance, and HR operations. Feel free to reach out for
-                collaborations or inquiries.
-            </p>
-
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/anshu-priya2" target="_blank" title="LinkedIn"><i
-                        class="fa-brands fa-linkedin-in"></i></a>
-                <a href="mailto:anshupriya2410@gmail.com" title="Email"><i class="fa-regular fa-envelope"></i></a>
-                <a href="tel:+916204315164" title="Call"><i class="fa-solid fa-phone"></i></a>
+        <!-- FOOTER / CONTACT CTA -->
+        <footer class="glass-card rounded-3xl p-8 md:p-12 text-center space-y-6 bg-slate-900 text-white">
+            <div class="max-w-xl mx-auto space-y-3">
+                <h2 class="text-3xl font-extrabold tracking-tight">Let's Build Efficient Workflows Together</h2>
+                <p class="text-slate-400 text-sm">Actively seeking roles in Operations Management, Program Coordination, and Workflow Automation.</p>
             </div>
 
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                anshupriya2410@gmail.com | +91-6204315164 <br><br>
-                &copy;
-                <script>document.write(new Date().getFullYear())</script> Anshu Priya. Designed for excellence.
-            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+                <a href="mailto:anshupriya2410@gmail.com" class="px-6 py-3 bg-brand-600 text-white font-semibold rounded-xl hover:bg-brand-500 transition-all shadow-lg">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Send Email
+                </a>
+                <a href="https://www.linkedin.com/in/anshu-priya2" target="_blank" rel="noopener" class="px-6 py-3 bg-slate-800 text-slate-200 font-semibold rounded-xl hover:bg-slate-700 transition-all">
+                    <i class="fa-brands fa-linkedin mr-2"></i>Connect on LinkedIn
+                </a>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <span>© 2026 Anshu Priya. Built for GitHub Pages.</span>
+                <span>Contact: +91-6204315164[cite: 1]</span>
+            </div>
         </footer>
-    </section>
 
-    <!-- JavaScript for Interactivity -->
+    </main>
+
+    <!-- JavaScript Interactivity -->
     <script>
-        // Navbar Scroll Effect
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+        // Counter Animation for Metrics
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
 
-        // Scroll Reveal Animation
-        const revealElements = document.querySelectorAll('.reveal');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const inc = target / speed;
 
-        const revealCallback = (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+                const updateCount = () => {
+                    count += inc;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
             });
         };
 
-        const revealOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
+        // Trigger Counter Animation on Page Load
+        window.addEventListener('DOMContentLoaded', animateCounters);
 
-        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
-
-        revealElements.forEach(el => {
-            revealObserver.observe(el);
-        });
+        // Toast Copy Functionality
+        function copyToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-message');
+                toastMsg.innerText = message;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            });
+        }
     </script>
 </body>
-
 </html>
